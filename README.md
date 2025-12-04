@@ -1,6 +1,6 @@
 # OO programs with turtle graphics
 
-A simple OO Python program make
+A simple OO Python program make to create simple graphic
 
 ## Overview
 
@@ -26,139 +26,51 @@ turtle_graphics/
 │   ├── art9.jpg                      # Preview image on input 9
 ```
 
-## Class Details
+## Class Structure
 
-### `class Book`
+### Shape
+Initialize for other class shape attributes and method
 
-Manages book state and available copies.
 
-#### `__init__(self, id, title, author, total_copies)`
-**Description:**  
-Initialize book object.
+ Attribute
+- `num_sides`: number of polygon sides 
+- `size`: size of polygon
+- `orientation`: orientation of the drawing
+- `location`: location x,y 
+- `color`: RGB value of the color
+- `boarder_size`: Size of Boarder
+- `inside_repeat`: How many polygon to draw inside the original
 
-**Attributes:**
-- `id`: Book ID  
-- `title`: Title of the book  
-- `author`: Author name of the book  
-- `total_copies`: Total copies available  
+### Method
+ \+ is a public  
+ \- is a private  
+ \# is a protected 
+#### + draw_polygon
+Draw you a polygon using turtule module
 
-**Returns:**  
-None
+#### + get_new_color
+Return a tuple of random value of RGB
 
-#### `is_me(self, check_id)`
-Check if this book’s ID is the same as target book ID.  
-**Returns:** `True` if same, otherwise `False`.
+#### - set_property
+map attribute names → fallback random values
 
-#### `is_available(self)`
-Check if there are copies left.  
-**Returns:** `True` if available copies > 0, otherwise `False`.
+#### + set_position
+reposition the turtle and get a new location
 
-#### `get_borrow(self)`
-Decrease available copies by 1.
+#### + draw
+Call set property and draw a polygon
 
-#### `return_borrow(self)`
-Increase book available copies by 1  
-**Returns:** `True` if copies not exceeding total copies, otherwise `False`.
 
-#### `__str__(self)`
-Return formatted string `"- <title> by <author>"`.
+### Painter
+Manage user input and call Shape to draw
+### Attribute
+- `amount`: amount of the polygon we want to draw
+- `side`: polygon sudes
+- `randomized`: Setting to randoming property
+- `inside_draw`: how many polygon we draw inside
 
-#### `get_summary(self)`
-Return formatted string with available copies.
+#### + draw
+draw a polygon base on input
 
-#### `get_title(self)`
-Return the book’s title.
-
----
-
-### `class Member`
-
-Handles library member data, borrowing and return actions.
-
-#### `__init__(self, id, name, email)`
-Initialize member information.
-
-**Attributes:**
-- `id`: Member ID  
-- `name`: Member name  
-- `email`: Contact email  
-- `borrowed`: List of borrowed book objects  
-
-#### `borrowing(self, book_obj)`
-Add a book object to the member’s borrowed list.
-
-#### `is_me(self, check_id)`
-Check if target ID matches this member’s ID.  
-**Returns:** `True` or `False`.
-
-#### `is_borrow(self, borrow_id)`
-Check if member borrow specific book by ID.  
-**Returns:** The `Book` object if found, otherwise `False`.
-
-#### `is_at_limit(self)`
-Check if the member has reached the borrowing limit (3 books).  
-**Returns:** `True` or `False`.
-
-#### `return_book(self, book_id)`
-Remove a borrowed book from the list by ID.
-
-#### `get_book_title(self)`
-Return a list of all book titles currently borrowed.
-
----
-
-### `class Library`
-
-Coordinates all book and member actions.
-
-#### `__init__(self)`
-Initialize empty book and member collections.
-
-#### `add_book(self, id, title, author, copies)`
-Register a new book in the library.
-
-#### `add_member(self, id, name, email)`
-Register a new member.
-
-#### `borrow_book(self, member_id, book_id)`
-Process a book borrowing transaction.
-
-- Checks member and book existence  
-- Ensures copies are available  
-- Enforces borrowing limit  
-
-#### `return_book(self, member_id, book_id)`
-Handle a returning book transaction.  
-Checks if the member actually borrowed the book.
-
-#### `display_available_books(self)`
-Display all books that have available copies.
-
-#### `display_member_books(self, member_id)`
-Display books borrowed by a specific member.
-
----
-
-## Testing
-
-### **Test Coverage (`test_oop.py` includes):**
-
-**Basic Operations**
-- Adding books and members  
-- Borrowing and returning books  
-- Displaying available books and member information  
-
-**Edge Cases**
-- Borrowing unavailable books  
-- Exceeding borrowing limit (3 books)  
-- Returning books not borrowed  
-- Non-existent books or members  
-
----
-
-## How to Run the Tests
-
-1. Ensure all `.py` files (`book.py`, `member.py`, `library.py`, and `test_oop.py`) are in the same directory.  
-2. Open a terminal and run:
-   ```bash
-   python test_oop.py
+#### + get_user_input
+get user input
